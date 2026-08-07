@@ -1,65 +1,88 @@
-import { Sun, Zap, BatteryCharging, Car, Factory, TrendingUp, ArrowRight } from 'lucide-react';
+import { Sun, Zap, BatteryCharging, Car, Factory, Globe, ArrowRight, ExternalLink } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
-export default function Solutions() {
+interface SolutionsProps {
+  onNavigatePage?: (pageId: string) => void;
+}
+
+export default function Solutions({ onNavigatePage }: SolutionsProps) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
-  const scrollToContact = () => {
-    const element = document.getElementById('contato');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const handleCardClick = (pageId?: string) => {
+    if (pageId && onNavigatePage) {
+      onNavigatePage(pageId);
+    } else {
+      const element = document.getElementById('contato');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
   const solutionsList = [
     {
       icon: <Sun className="w-8 h-8 text-amber-500" />,
-      iconBgDark: "bg-white/5 border-white/10",
+      iconBgDark: "bg-amber-500/10 border-amber-500/30",
       iconBgLight: "bg-amber-50 border-amber-200",
       title: "Energia Solar",
       badge: "Fotovoltaico",
-      description: "Projetos completos em energia solar de alta eficiência para residências, comércios e grandes indústrias, reduzindo drasticamente seus custos operacionais."
+      page: "energia-solar",
+      description: "Projetos completos em energia solar fotovoltaica para residências, comércios, agronegócio e indústrias, reduzindo custos operacionais com máxima eficiência."
     },
     {
-      icon: <Zap className="w-8 h-8 text-cyan-500" />,
-      iconBgDark: "bg-white/5 border-white/10",
-      iconBgLight: "bg-cyan-50 border-cyan-200",
-      title: "Instalações Elétricas",
-      badge: "Média & Alta Tensão",
-      description: "Infraestrutura elétrica pesada, subestações, quadros de distribuição e adequação técnica executados com alto padrão de segurança e engenharia."
-    },
-    {
-      icon: <BatteryCharging className="w-8 h-8 text-emerald-500" />,
-      iconBgDark: "bg-white/5 border-white/10",
+      icon: <Zap className="w-8 h-8 text-emerald-500" />,
+      iconBgDark: "bg-emerald-500/10 border-emerald-500/30",
       iconBgLight: "bg-emerald-50 border-emerald-200",
-      title: "BESS",
+      title: "Engenharia & Instalações Elétricas",
+      badge: "Projetos & Obras",
+      page: "engenharia-instalacoes",
+      description: "Engenharia completa, regularizações, laudos, subestações, quadros de distribuição e execução de obras elétricas de baixa, média e alta tensão em todo o Brasil."
+    },
+    {
+      icon: <BatteryCharging className="w-8 h-8 text-cyan-500" />,
+      iconBgDark: "bg-cyan-500/10 border-cyan-500/30",
+      iconBgLight: "bg-cyan-50 border-cyan-200",
+      title: "BESS & Armazenamento",
       badge: "Baterias Inteligentes",
+      page: "bess",
       description: "Sistemas de armazenamento em baterias para backup ininterrupto, shaving de picos de consumo e estabilidade energética para cargas críticas."
     },
     {
       icon: <Car className="w-8 h-8 text-indigo-500" />,
-      iconBgDark: "bg-white/5 border-white/10",
+      iconBgDark: "bg-indigo-500/10 border-indigo-500/30",
       iconBgLight: "bg-indigo-50 border-indigo-200",
-      title: "Mobilidade Elétrica",
-      badge: "Carregadores AC / DC",
-      description: "Soluções completas de recarga veicular rápida e ultrarrápida para frotas corporativas, condomínios, postos e centros comerciais."
+      title: "Infraestrutura para Mobilidade Elétrica",
+      badge: "Estações de Recarga",
+      page: "mobilidade-eletrica",
+      description: "Soluções completas para infraestrutura de recarga veicular: análise técnica, dimensionamento, adequações de cabine, engenharia e comissionamento."
+    },
+    {
+      icon: <Car className="w-8 h-8 text-amber-500" />,
+      iconBgDark: "bg-amber-500/10 border-amber-500/30",
+      iconBgLight: "bg-amber-50 border-amber-200",
+      title: "Carregadores para Veículos Elétricos",
+      badge: "Linha AC / DC",
+      page: "carregadores-ev",
+      description: "Fornecimento de carregadores portáteis, Wallbox AC (7 a 22 kW) e estações rápidas DC (20 a 320 kW+) para residências, condomínios, frotas e eletropostos."
     },
     {
       icon: <Factory className="w-8 h-8 text-blue-500" />,
-      iconBgDark: "bg-white/5 border-white/10",
+      iconBgDark: "bg-blue-500/10 border-blue-500/30",
       iconBgLight: "bg-blue-50 border-blue-200",
       title: "Mercado Livre de Energia",
       badge: "Gestão ACL",
-      description: "Estruturação e migração para o Mercado Livre de Energia com compra estratégica, previsibilidade financeira e economia substancial."
+      page: "mercado-livre",
+      description: "Estruturação, estudo de viabilidade e migração para o Mercado Livre de Energia com consultoria estratégica, previsibilidade e economia substancial."
     },
     {
-      icon: <TrendingUp className="w-8 h-8 text-emerald-500" />,
-      iconBgDark: "bg-white/5 border-white/10",
-      iconBgLight: "bg-emerald-50 border-emerald-200",
-      title: "Investimentos em Energia",
-      badge: "Ativos de Alto Rendimento",
-      description: "Modelagem e implementação de projetos de geração distribuída e usinas de energia focadas em rentabilidade sustentável e valorização de ativos."
+      icon: <Globe className="w-8 h-8 text-purple-500" />,
+      iconBgDark: "bg-purple-500/10 border-purple-500/30",
+      iconBgLight: "bg-purple-50 border-purple-200",
+      title: "Atendimento Nacional",
+      badge: "Engenharia Brasil",
+      page: "atendimento-nacional",
+      description: "Rede nacional de engenharia e instalação capacitada para desenvolver, integrar e executar infraestruturas energéticas em todas as regiões do país."
     }
   ];
 
@@ -89,7 +112,7 @@ export default function Solutions() {
           </span>
           
           <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.15] mb-6">
-            <span className={isDark ? 'text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-emerald-400 [text-shadow:_0_4px_12px_rgba(0,0,0,0.9),_0_10px_30px_rgba(16,185,129,0.4)]' : 'text-slate-900'}>
+            <span className={isDark ? 'text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-emerald-400' : 'text-slate-900'}>
               Soluções completas para todas as{' '}
             </span>
             <span className={isDark ? 'text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-300 to-emerald-100' : 'text-emerald-600 font-black'}>
@@ -97,36 +120,54 @@ export default function Solutions() {
             </span>
           </h2>
           
-          <p className={`${isDark ? 'text-slate-300' : 'text-slate-700'} text-base sm:text-lg leading-relaxed font-normal`}>
-            Na E Future, reunimos tecnologia, engenharia, fornecimento, instalação e suporte para entregar soluções eficientes, seguras e preparadas para o futuro.
+          <p className={`${isDark ? 'text-slate-300' : 'text-slate-700'} text-base sm:text-lg leading-relaxed font-normal mb-4`}>
+            Na E Future, reunimos tecnologia, engenharia, fornecimento, instalação e suporte em um único parceiro.
           </p>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 animate-pulse">
+            <span>👇 Clique em qualquer card abaixo para ver os detalhes completos da solução</span>
+          </div>
         </div>
 
-        {/* 6 Solution Cards Grid */}
+        {/* Solution Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {solutionsList.map((sol, idx) => (
             <div
               key={idx}
-              className={`group relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+              onClick={() => handleCardClick(sol.page)}
+              className={`group relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 cursor-pointer hover:-translate-y-2 select-none ${
                 isDark
-                  ? 'bg-slate-900/60 border border-white/10 hover:border-emerald-500/40 hover:shadow-[0_10px_30px_rgba(16,185,129,0.15)]'
-                  : 'bg-white border border-slate-300/80 shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-xl hover:border-emerald-500/60'
+                  ? 'bg-slate-900/80 border-2 border-white/10 hover:border-emerald-400 hover:shadow-[0_12px_40px_rgba(52,211,153,0.25)] hover:bg-slate-900'
+                  : 'bg-white border-2 border-slate-300/80 shadow-md hover:shadow-2xl hover:border-emerald-500 hover:bg-emerald-50/20'
               }`}
             >
+              {/* Highlight Click Affordance Badge */}
+              <div className="absolute top-4 right-4 z-10">
+                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition-all duration-300 group-hover:scale-105 ${
+                  isDark
+                    ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 group-hover:bg-emerald-400 group-hover:text-slate-950'
+                    : 'bg-emerald-100 border border-emerald-300 text-emerald-800 group-hover:bg-emerald-600 group-hover:text-white'
+                }`}>
+                  <span>Clique para Ver</span>
+                  <ExternalLink className="w-3 h-3" />
+                </span>
+              </div>
+
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className={`p-4 rounded-2xl border group-hover:scale-110 transition-transform ${
+                <div className="flex items-center gap-4 mb-6">
+                  <div className={`p-4 rounded-2xl border transition-all duration-300 group-hover:scale-110 ${
                     isDark ? sol.iconBgDark : sol.iconBgLight
                   }`}>
                     {sol.icon}
                   </div>
-                  <span className={`text-[10px] font-extrabold uppercase tracking-widest px-3.5 py-1.5 rounded-full border ${
-                    isDark
-                      ? 'text-slate-400 bg-white/5 border-white/5'
-                      : 'text-slate-800 bg-slate-200/80 border-slate-300/80'
-                  }`}>
-                    {sol.badge}
-                  </span>
+                  <div>
+                    <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border ${
+                      isDark
+                        ? 'text-slate-400 bg-white/5 border-white/5'
+                        : 'text-slate-700 bg-slate-200/80 border-slate-300/80'
+                    }`}>
+                      {sol.badge}
+                    </span>
+                  </div>
                 </div>
 
                 <h3 className={`font-display font-black text-2xl mb-3 transition-colors ${
@@ -137,22 +178,21 @@ export default function Solutions() {
                   {sol.title}
                 </h3>
                 
-                <p className={`text-sm leading-relaxed mb-6 font-normal ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>
+                <p className={`text-sm leading-relaxed mb-6 font-normal ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                   {sol.description}
                 </p>
               </div>
 
-              <button
-                onClick={scrollToContact}
-                className={`inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider transition-colors cursor-pointer pt-4 border-t ${
+              <div
+                className={`inline-flex items-center justify-between text-xs font-black uppercase tracking-wider transition-colors pt-4 border-t w-full ${
                   isDark
-                    ? 'text-emerald-400 group-hover:text-emerald-300 border-white/5'
+                    ? 'text-emerald-400 group-hover:text-emerald-300 border-white/10'
                     : 'text-emerald-700 group-hover:text-emerald-800 border-slate-200'
                 }`}
               >
-                <span>Solicitar Solução</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+                <span className="group-hover:underline">Acessar Solução Completa</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform duration-300" />
+              </div>
             </div>
           ))}
         </div>

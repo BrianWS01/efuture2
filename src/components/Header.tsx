@@ -79,28 +79,40 @@ export default function Header({ currentPage = 'home', onNavigatePage }: HeaderP
       page: 'energia-solar',
     },
     {
+      label: 'Engenharia & Instalações Elétricas',
+      desc: 'Projetos, Regularizações & Obras',
+      icon: <Zap className="w-4 h-4 text-emerald-400" />,
+      page: 'engenharia-instalacoes',
+    },
+    {
       label: 'BESS & Armazenamento',
       desc: 'Backup & Peak Shaving',
       icon: <BatteryCharging className="w-4 h-4 text-cyan-400" />,
       page: 'bess',
     },
     {
-      label: 'Mobilidade Elétrica',
-      desc: 'Carregadores AC/DC para Frotas & Condomínios',
+      label: 'Infraestrutura para Mobilidade Elétrica',
+      desc: 'Projetos completos para Recarga EV',
       icon: <Car className="w-4 h-4 text-amber-400" />,
       page: 'mobilidade-eletrica',
+    },
+    {
+      label: 'Carregadores para Veículos Elétricos',
+      desc: 'Linha AC/DC para Residências & Empresas',
+      icon: <Car className="w-4 h-4 text-indigo-400" />,
+      page: 'carregadores-ev',
+    },
+    {
+      label: 'Mercado Livre de Energia',
+      desc: 'Gestão Estratégica & Migração ACL',
+      icon: <Zap className="w-4 h-4 text-blue-400" />,
+      page: 'mercado-livre',
     },
     {
       label: 'Atendimento Nacional',
       desc: 'Engenharia em todo o Brasil',
       icon: <Globe className="w-4 h-4 text-purple-400" />,
       page: 'atendimento-nacional',
-    },
-    {
-      label: 'Instalações Elétricas',
-      desc: 'Subestações & Média/Alta Tensão',
-      icon: <Zap className="w-4 h-4 text-emerald-400" />,
-      target: 'instalacoes',
     },
   ];
 
@@ -185,7 +197,6 @@ export default function Header({ currentPage = 'home', onNavigatePage }: HeaderP
                     key={idx}
                     onClick={() => {
                       if (sol.page) handlePageNavigation(sol.page);
-                      else if (sol.target) handleSectionNavigation(sol.target);
                     }}
                     className={`w-full flex items-start gap-3 p-2.5 rounded-xl transition-all text-left group cursor-pointer ${
                       isDark ? 'hover:bg-white/5' : 'hover:bg-slate-100'
@@ -292,7 +303,6 @@ export default function Header({ currentPage = 'home', onNavigatePage }: HeaderP
                   key={idx}
                   onClick={() => {
                     if (sol.page) handlePageNavigation(sol.page);
-                    else if (sol.target) handleSectionNavigation(sol.target);
                   }}
                   className={`flex items-center gap-3 text-xs py-1.5 text-left ${
                     isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:text-slate-900'

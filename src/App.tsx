@@ -13,6 +13,9 @@ import Footer from './components/Footer';
 import EnergiaSolarPage from './components/pages/EnergiaSolarPage';
 import BessPage from './components/pages/BessPage';
 import MobilidadeEletricaPage from './components/pages/MobilidadeEletricaPage';
+import CarregadoresEVPage from './components/pages/CarregadoresEVPage';
+import EngenhariaEInstalacoesPage from './components/pages/EngenhariaEInstalacoesPage';
+import MercadoLivrePage from './components/pages/MercadoLivrePage';
 import AtendimentoNacionalPage from './components/pages/AtendimentoNacionalPage';
 
 import WhatsAppButton from './components/WhatsAppButton';
@@ -55,7 +58,7 @@ function AppContent() {
         {currentPage === 'home' && (
           <>
             <Hero onNavigatePage={handleNavigatePage} />
-            <Solutions />
+            <Solutions onNavigatePage={handleNavigatePage} />
             <Segments />
             <WhyChooseUs />
             <Experience />
@@ -66,6 +69,13 @@ function AppContent() {
 
         {currentPage === 'energia-solar' && (
           <EnergiaSolarPage
+            onBack={() => handleNavigatePage('home')}
+            onContactClick={handleContactClick}
+          />
+        )}
+
+        {currentPage === 'engenharia-instalacoes' && (
+          <EngenhariaEInstalacoesPage
             onBack={() => handleNavigatePage('home')}
             onContactClick={handleContactClick}
           />
@@ -82,6 +92,21 @@ function AppContent() {
           <MobilidadeEletricaPage
             onBack={() => handleNavigatePage('home')}
             onContactClick={handleContactClick}
+            onNavigatePage={handleNavigatePage}
+          />
+        )}
+
+        {currentPage === 'carregadores-ev' && (
+          <CarregadoresEVPage
+            onBack={() => handleNavigatePage('home')}
+            onContactClick={handleContactClick}
+          />
+        )}
+
+        {currentPage === 'mercado-livre' && (
+          <MercadoLivrePage
+            onBack={() => handleNavigatePage('home')}
+            onContactClick={handleContactClick}
           />
         )}
 
@@ -94,7 +119,7 @@ function AppContent() {
       </main>
 
       <WhatsAppButton />
-      <Footer />
+      <Footer onNavigatePage={handleNavigatePage} />
     </div>
   );
 }

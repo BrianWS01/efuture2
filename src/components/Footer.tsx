@@ -1,7 +1,22 @@
 import { Mail } from 'lucide-react';
 
-export default function Footer() {
+interface FooterProps {
+  onNavigatePage?: (pageId: string) => void;
+}
+
+export default function Footer({ onNavigatePage }: FooterProps) {
   const currentYear = new Date().getFullYear();
+
+  const handleSolutionClick = (pageId: string) => {
+    if (onNavigatePage) {
+      onNavigatePage(pageId);
+    } else {
+      const element = document.getElementById('solucoes');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -18,7 +33,10 @@ export default function Footer() {
           {/* Brand Col */}
           <div className="lg:col-span-5 space-y-4">
             <div 
-              onClick={() => scrollToSection('hero')} 
+              onClick={() => {
+                if (onNavigatePage) onNavigatePage('home');
+                else scrollToSection('hero');
+              }} 
               className="flex items-center gap-3 cursor-pointer group inline-flex"
             >
               <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 p-0.5 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
@@ -43,32 +61,37 @@ export default function Footer() {
           </div>
 
           {/* Soluções Col */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <h4 className="font-display font-bold text-xs text-emerald-400 tracking-widest uppercase">Soluções</h4>
             <ul className="space-y-2.5 text-xs text-slate-300">
               <li>
-                <button onClick={() => scrollToSection('solucoes')} className="hover:text-emerald-400 transition-colors cursor-pointer">
+                <button onClick={() => handleSolutionClick('energia-solar')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   Energia Solar
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollToSection('solucoes')} className="hover:text-emerald-400 transition-colors cursor-pointer">
-                  Instalações Elétricas
+                <button onClick={() => handleSolutionClick('engenharia-instalacoes')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
+                  Engenharia e Instalações Elétricas
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollToSection('solucoes')} className="hover:text-emerald-400 transition-colors cursor-pointer">
-                  BESS (Baterias)
+                <button onClick={() => handleSolutionClick('bess')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
+                  BESS &amp; Armazenamento
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollToSection('solucoes')} className="hover:text-emerald-400 transition-colors cursor-pointer">
-                  Mobilidade Elétrica
+                <button onClick={() => handleSolutionClick('mobilidade-eletrica')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
+                  Infraestrutura para Mobilidade Elétrica
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollToSection('solucoes')} className="hover:text-emerald-400 transition-colors cursor-pointer">
-                  Mercado Livre
+                <button onClick={() => handleSolutionClick('carregadores-ev')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
+                  Carregadores para Veículos Elétricos
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleSolutionClick('mercado-livre')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
+                  Mercado Livre de Energia
                 </button>
               </li>
             </ul>
@@ -79,22 +102,27 @@ export default function Footer() {
             <h4 className="font-display font-bold text-xs text-emerald-400 tracking-widest uppercase">Institucional</h4>
             <ul className="space-y-2.5 text-xs text-slate-300">
               <li>
-                <button onClick={() => scrollToSection('segmentos')} className="hover:text-emerald-400 transition-colors cursor-pointer">
+                <button onClick={() => handleSolutionClick('atendimento-nacional')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left font-semibold text-purple-400">
+                  Atendimento Nacional
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollToSection('segmentos')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   Segmentos
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollToSection('porque-efuture')} className="hover:text-emerald-400 transition-colors cursor-pointer">
+                <button onClick={() => scrollToSection('porque-efuture')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   Diferenciais
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollToSection('experiencia')} className="hover:text-emerald-400 transition-colors cursor-pointer">
+                <button onClick={() => scrollToSection('experiencia')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   Experiência
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollToSection('como-trabalhamos')} className="hover:text-emerald-400 transition-colors cursor-pointer">
+                <button onClick={() => scrollToSection('como-trabalhamos')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   Como Trabalhamos
                 </button>
               </li>
@@ -102,11 +130,10 @@ export default function Footer() {
           </div>
 
           {/* Atendimento Col */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="font-display font-bold text-xs text-emerald-400 tracking-widest uppercase">Atendimento Nacional</h4>
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="font-display font-bold text-xs text-emerald-400 tracking-widest uppercase">Atendimento</h4>
             <ul className="space-y-2 text-xs text-slate-400">
               <li>Atuação em todo o Brasil</li>
-              <li className="text-white font-semibold">+55 (11) 99999-9999</li>
               <li className="text-white font-semibold">contato@efuture.com.br</li>
               <li>Segunda a Sexta, 8h às 18h</li>
             </ul>
