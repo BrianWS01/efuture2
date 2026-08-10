@@ -57,7 +57,7 @@ function AppContent() {
       <main className="flex-grow relative z-10">
         {currentPage === 'home' && (
           <>
-            <Hero onNavigatePage={handleNavigatePage} />
+            <Hero />
             <Solutions onNavigatePage={handleNavigatePage} />
             <Segments />
             <WhyChooseUs />

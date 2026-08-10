@@ -1,4 +1,4 @@
-import { Sun, Zap, BatteryCharging, Car, Factory, Globe, ArrowRight, ExternalLink } from 'lucide-react';
+import { Sun, Zap, BatteryCharging, Car, Factory, Globe, ArrowRight, ExternalLink, MousePointerClick } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 interface SolutionsProps {
@@ -123,8 +123,9 @@ export default function Solutions({ onNavigatePage }: SolutionsProps) {
           <p className={`${isDark ? 'text-slate-300' : 'text-slate-700'} text-base sm:text-lg leading-relaxed font-normal mb-4`}>
             Na E Future, reunimos tecnologia, engenharia, fornecimento, instalação e suporte em um único parceiro.
           </p>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 animate-pulse">
-            <span>👇 Clique em qualquer card abaixo para ver os detalhes completos da solução</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 animate-pulse">
+            <MousePointerClick className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+            <span>Clique em qualquer card abaixo para ver os detalhes completos da solução</span>
           </div>
         </div>
 
