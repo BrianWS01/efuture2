@@ -42,7 +42,6 @@ export default function MateriaisEletricosSection({
   const categories = [
     {
       id: 'distribuicao',
-      emoji: '⚡',
       title: 'Distribuição e Transformação',
       icon: Zap,
       iconColor: isDark ? 'text-amber-400' : 'text-amber-600',
@@ -56,7 +55,6 @@ export default function MateriaisEletricosSection({
     },
     {
       id: 'transformadores',
-      emoji: '🔧',
       title: 'Transformadores',
       icon: Cpu,
       iconColor: isDark ? 'text-blue-400' : 'text-blue-600',
@@ -70,7 +68,6 @@ export default function MateriaisEletricosSection({
     },
     {
       id: 'cabos',
-      emoji: '🔌',
       title: 'Cabos e Conexões',
       icon: Plug,
       iconColor: isDark ? 'text-cyan-400' : 'text-cyan-600',
@@ -86,7 +83,6 @@ export default function MateriaisEletricosSection({
     },
     {
       id: 'protecao',
-      emoji: '🛡️',
       title: 'Proteção e Seccionamento',
       icon: ShieldCheck,
       iconColor: isDark ? 'text-emerald-400' : 'text-emerald-600',
@@ -103,7 +99,6 @@ export default function MateriaisEletricosSection({
     },
     {
       id: 'automacao',
-      emoji: '⚙️',
       title: 'Comando e Automação',
       icon: Sliders,
       iconColor: isDark ? 'text-indigo-400' : 'text-indigo-600',
@@ -120,7 +115,6 @@ export default function MateriaisEletricosSection({
     },
     {
       id: 'infraestrutura',
-      emoji: '🏗️',
       title: 'Infraestrutura Elétrica',
       icon: Building2,
       iconColor: isDark ? 'text-orange-400' : 'text-orange-600',
@@ -137,7 +131,6 @@ export default function MateriaisEletricosSection({
     },
     {
       id: 'aterramento',
-      emoji: '🌎',
       title: 'Aterramento e Proteção',
       icon: Globe,
       iconColor: isDark ? 'text-teal-400' : 'text-teal-600',
@@ -152,7 +145,6 @@ export default function MateriaisEletricosSection({
     },
     {
       id: 'iluminacao',
-      emoji: '💡',
       title: 'Iluminação e Utilidades',
       icon: Lightbulb,
       iconColor: isDark ? 'text-yellow-400' : 'text-yellow-600',
@@ -168,7 +160,6 @@ export default function MateriaisEletricosSection({
     },
     {
       id: 'solucoes-energia',
-      emoji: '☀️',
       title: 'Soluções em Energia',
       icon: Sun,
       iconColor: isDark ? 'text-yellow-500' : 'text-amber-600',
@@ -256,7 +247,6 @@ export default function MateriaisEletricosSection({
                       <IconComponent className={`w-6 h-6 ${cat.iconColor}`} />
                     </div>
                     <div>
-                      <span className="text-sm mr-1">{cat.emoji}</span>
                       <h4 className={`font-display font-bold text-lg leading-tight transition-colors ${
                         isDark ? 'text-white group-hover:text-emerald-400' : 'text-slate-900 group-hover:text-emerald-700'
                       }`}>
