@@ -75,6 +75,11 @@ export default function Footer({ onNavigatePage }: FooterProps) {
                 </button>
               </li>
               <li>
+                <button onClick={() => handleSolutionClick('materiais-eletricos')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
+                  Materiais Elétricos
+                </button>
+              </li>
+              <li>
                 <button onClick={() => handleSolutionClick('bess')} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   BESS &amp; Armazenamento
                 </button>

@@ -17,6 +17,7 @@ import CarregadoresEVPage from './components/pages/CarregadoresEVPage';
 import EngenhariaEInstalacoesPage from './components/pages/EngenhariaEInstalacoesPage';
 import MercadoLivrePage from './components/pages/MercadoLivrePage';
 import AtendimentoNacionalPage from './components/pages/AtendimentoNacionalPage';
+import MateriaisEletricosPage from './components/pages/MateriaisEletricosPage';
 
 import WhatsAppButton from './components/WhatsAppButton';
 import TechBackground from './components/TechBackground';
@@ -76,6 +77,13 @@ function AppContent() {
 
         {currentPage === 'engenharia-instalacoes' && (
           <EngenhariaEInstalacoesPage
+            onBack={() => handleNavigatePage('home')}
+            onContactClick={handleContactClick}
+          />
+        )}
+
+        {currentPage === 'materiais-eletricos' && (
+          <MateriaisEletricosPage
             onBack={() => handleNavigatePage('home')}
             onContactClick={handleContactClick}
           />

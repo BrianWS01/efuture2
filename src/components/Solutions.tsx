@@ -1,4 +1,4 @@
-import { Sun, Zap, BatteryCharging, Car, Factory, Globe, ArrowRight, ExternalLink, MousePointerClick } from 'lucide-react';
+import { Sun, Zap, BatteryCharging, Car, Factory, Globe, ArrowRight, ExternalLink, MousePointerClick, PackageCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 interface SolutionsProps {
@@ -38,6 +38,15 @@ export default function Solutions({ onNavigatePage }: SolutionsProps) {
       badge: "Projetos & Obras",
       page: "engenharia-instalacoes",
       description: "Engenharia completa, regularizações, laudos, subestações, quadros de distribuição e execução de obras elétricas de baixa, média e alta tensão em todo o Brasil."
+    },
+    {
+      icon: <PackageCheck className="w-8 h-8 text-emerald-400" />,
+      iconBgDark: "bg-emerald-500/10 border-emerald-500/30",
+      iconBgLight: "bg-emerald-50 border-emerald-200",
+      title: "Materiais Elétricos",
+      badge: "Fornecimento Completo",
+      page: "materiais-eletricos",
+      description: "Comercialização de materiais e equipamentos para baixa, média e alta tensão com fornecimento sob demanda, suporte técnico e pronta entrega."
     },
     {
       icon: <BatteryCharging className="w-8 h-8 text-cyan-500" />,

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ArrowRight, ChevronDown, Sun, BatteryCharging, Car, Globe, Zap, Moon } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, Sun, BatteryCharging, Car, Globe, Zap, Moon, PackageCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 interface HeaderProps {
@@ -83,6 +83,12 @@ export default function Header({ currentPage = 'home', onNavigatePage }: HeaderP
       desc: 'Projetos, Regularizações & Obras',
       icon: <Zap className="w-4 h-4 text-emerald-400" />,
       page: 'engenharia-instalacoes',
+    },
+    {
+      label: 'Materiais Elétricos',
+      desc: 'Fornecimento & Equipamentos',
+      icon: <PackageCheck className="w-4 h-4 text-emerald-400" />,
+      page: 'materiais-eletricos',
     },
     {
       label: 'BESS & Armazenamento',
